@@ -18,6 +18,8 @@ const any = app.android.live || app.ios.live;
       App Store
     </a>
   )}
+  {app.android.live && !app.ios.live && <p class="soon">App Store: coming soon</p>}
+  {app.ios.live && !app.android.live && <p class="soon">Google Play: coming soon</p>}
   {!any && <p class="soon">{app.statusLine}</p>}
   {any && app.status !== 'live' && <p class="soon">{app.statusLine}</p>}
 </div>

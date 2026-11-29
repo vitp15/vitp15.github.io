@@ -64,10 +64,12 @@ export const support: Record<string, Support> = {
   },
   sliceward: {
     intro: 'If something is broken, unclear, or a level feels unfair, write to us. We read everything.',
+    feedbackNote: 'You can also send feedback from inside the game: <strong>Settings → Send feedback</strong>. It attaches your app version and device model, which makes bugs much faster to fix.',
     faqs: [
       { q: 'How do I play?', a: '<ul><li>The top half shows the whole world and the yellow slice (the knife). The bottom half shows what the knife cuts: that is where your character lives.</li><li>Move the knife with the arrows next to the top half; move the character with the arrows next to the bottom half.</li><li>Solids are opaque from outside. Tunnels, rooms and the target are visible only in the slice. Sweeping the knife into a solid crushes the character: watch the bottom half.</li><li>In Shape levels there is no character: rotate and move the knife until the section fits between the two green outlines.</li></ul>' },
       { q: 'I bought "Remove ads" but still see ads', a: 'Open Settings and tap <strong>Restore purchase</strong> while online. The purchase is tied to your store account.' },
       { q: 'My progress disappeared', a: 'Progress is stored on the device and in your system backup. Reinstalling restores it only if the backup was on.' },
+      { q: 'Can I get my Prisms back after reinstalling?', a: 'Prisms, including bought ones, are stored only on your device, so they are lost when the game is uninstalled and cannot be restored. Only <strong>Remove ads</strong> can be restored, with <strong>Settings → Restore purchase</strong>.' },
     ],
   },
   mathine: {

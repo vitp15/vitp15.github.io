@@ -24,10 +24,12 @@
         options. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
       <li><strong>GameAnalytics</strong> (gameplay statistics). Receives gameplay events such as
         "level 12 started / completed / failed", the time taken and in-game actions (a hint used, a level
-        skipped, an ad watched), together with a random installation identifier, the device model, the OS
+        skipped, an ad watched, an achievement unlocked), how an optional Pro purchase ended (started, completed,
+        pending, cancelled or failed, with the store's error code; never payment details), together with a random
+        installation identifier, the device model, the OS
         version and the country. On Android it also receives the device's advertising identifier and app set
         identifier when the system makes them available; on iOS the advertising identifier is available only if
-        you allow tracking. The data is used to tune level difficulty. GameAnalytics starts after the consent
+        you allow tracking. The data is used to tune level difficulty and to notice when purchases fail. GameAnalytics starts after the consent
         step above (right away if ads were removed with Pro); declining personalised ads does not turn it off.
         See <a href="https://gameanalytics.com/privacy">GameAnalytics' privacy policy</a>.</li>
       <li><strong>Sentry</strong> (stability and crash reporting). Each time the Application starts, and
@@ -54,7 +56,8 @@
       Besides the services above, the Application downloads a small public configuration file from the
       Service Provider's website (ad frequency and similar game settings) and checks whether a newer version
       exists: versions up to 1.1 read a version file from the same website, newer versions ask Google Play
-      (Android) or the App Store (iOS) directly. These requests contain no personal data.
+      (Android) or the App Store (iOS, for your country's store) directly. These requests carry no identifier of
+      you or your device; like any connection, they show your IP address to the server that answers.
     </p>
 
     <h2>If you write to us</h2>

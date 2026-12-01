@@ -15,13 +15,17 @@
     <br /><strong>Your account</strong>
     <p>
       The first time you open the Application, it creates an anonymous game
-      account: a random identifier with no personal information attached. You
-      can play without giving any personal information. If you choose to keep
-      your progress across devices, or to use the market and friends, you can
-      link this account to Google or to Apple (Sign in with Apple). The
-      Service Provider then receives the account identifier and the email
-      address that Google or Apple shares (with Sign in with Apple this can be
-      a private relay address). The Application never asks for a password.
+      account: a random identifier, without your name or email. The game data
+      described below is stored with that identifier, so it is pseudonymous,
+      not anonymous. You can play without giving any personal information. If
+      you choose to keep your progress across devices, you can link this
+      account to Google or to Apple (Sign in with Apple). The Service Provider
+      then receives the account identifier and the email address that Google
+      or Apple shares (with Sign in with Apple this can be a private relay
+      address); with Google, the sign-in also carries the name and profile
+      picture link of your Google account, which our sign-in provider stores
+      with the account and the game does not use. The Application never asks
+      for a password.
     </p>
     <p>
       You choose a public game name (a pseudonym) and an avatar from the game.
@@ -31,16 +35,20 @@
 
     <br /><strong>Location</strong>
     <p>
-      The Application uses your device's precise location (GPS) only during an
-      expedition that you start yourself, and only to count the cells you walk
+      The Application uses your device's precise location (GPS) during an
+      expedition that you start yourself, to count the cells you walk
       through. The expedition keeps running with the screen off, with the
       system location indicator visible, and stops when you stop it in the
-      Application. The Application does not use location at any other time
-      and never asks for "Always" (background) location access.
+      Application. Outside an expedition, it reads your location once only
+      when you ask it to: when you tap the button that centres the map on you,
+      and when you choose your start cell (which must be near you). It never
+      asks for "Always" (background) location access.
     </p>
     <p>
-      Your exact coordinates and your route stay on your device for a short
-      time and are then deleted. They are not sent to our servers. When you
+      Your exact coordinates and your route stay on your device and are not
+      kept after the expedition; the Application only remembers, on your
+      device, your last position rounded to about 100 metres, so the map opens
+      there. Coordinates and routes are not sent to our servers. When you
       claim territory, the Application sends only:
     </p>
     <ul>
@@ -49,8 +57,8 @@
         hexagon of about 0.1 km²);
       </li>
       <li>
-        a summary of the walk: its length, its duration, the highest speed,
-        and whether the location looked simulated.
+        a summary of the walk: its length, its duration and the highest
+        speed (positions that look simulated are not counted).
       </li>
     </ul>
     <p>
@@ -73,21 +81,28 @@
         not who they are, and only with a delay of several hours;
       </li>
       <li>
-        your public profile shows your game name, avatar, level, titles and
-        leaderboard scores, from a snapshot taken every 30 minutes, plus a few
-        counts of your play (buildings, inhabitants, resources extracted,
-        orders delivered, trains filled, museum pieces, days played) and the
-        layout of your in-game town, which other players can visit. It does
-        not show your cells, your home area or your walks;
+        your public profile shows your game name, player code, avatar, level,
+        titles and leaderboard scores, from a snapshot taken every 30 minutes,
+        plus counts of your play (for example cells taken and held, kilometres
+        walked, days in a row, regions visited, buildings, resources
+        extracted, orders delivered, finds and landmarks), your most mined
+        resources and the layout of your in-game town, which other players can
+        visit. It does not show where your cells are, your home area or your
+        walks;
       </li>
       <li>
         your cells are shown only to mutual friends (players who added each
-        other), also with a delay of several hours. Anonymous mode hides them
-        from friends too, and hides your name on your market listings;
+        other), also with a delay of several hours. Anonymous mode (Settings,
+        Account) hides them from friends too;
       </li>
       <li>
-        nobody sees your live position, your routes, the exact time of your
-        walks, a photo of you or your real name.
+        a cell you put up for sale on the market is visible to every player,
+        with your game name and player code, while the offer is open (in
+        anonymous mode, without your name and code);
+      </li>
+      <li>
+        nobody sees your live position, your routes, a photo of you or your
+        real name.
       </li>
     </ul>
 
@@ -98,7 +113,11 @@
     </p>
     <ul>
       <li>your game progress, coins and resources, and a copy of your save;</li>
-      <li>the cells you hold, and the walk summaries described above;</li>
+      <li>
+        the cells you hold and your start cell, the walk summaries described
+        above, and fair-play signals (for example whether a save was edited or
+        the device clock was moved back);
+      </li>
       <li>your market listings and sales, and your in-game inbox;</li>
       <li>the players you added as friends and the players you blocked;</li>
       <li>
@@ -118,14 +137,15 @@
         can be read and answered;
       </li>
       <li>
-        the status of your purchases (handled by RevenueCat, see
+        the status of your purchases and of Orewalk Plus (handled by
+        RevenueCat, which receives your game account identifier, see
         "Purchases").
       </li>
     </ul>
     <p>
       If you are signed in to Google Play Games (Android) or Game Center
-      (iOS), your achievements and leaderboard scores are also sent to that
-      service, where its own privacy policy applies.
+      (iOS), your achievements are also sent to that service, where its own
+      privacy policy applies.
     </p>
     <p>
       Reminders about your cells (for example before a cell's time runs out)
@@ -139,7 +159,9 @@
       operating system version, device and app-instance identifiers
       (including, for advertising, the advertising identifier), the IP
       address, crash and diagnostic information, and information about how
-      the Application is used.
+      the Application is used. To offer a new version, it asks Google Play
+      (Android) or Apple's public App Store lookup (iOS, with your country)
+      whether one is available.
     </p>
 
     <br /><strong>Analytics and crash reports</strong>
@@ -148,10 +170,16 @@
       game is played (for example how far players get on their first day, or
       how often a rewarded ad is watched). It sends a small set of game events
       with simple values such as a level or a count, and a pseudonymous
-      app-instance identifier. It sends no name, no account identifier, no
+      app-instance identifier. These include when the shop is opened and how
+      each purchase ends (the product, and completed, cancelled, pending or
+      the store's error code), and whether a new version was offered and
+      installed; Google Analytics may also record in-app purchases made through
+      Google Play or the App Store (product and price). It sends no name, no account identifier, no
       coordinates and no cells, and it does not use the advertising
       identifier. In the European Economic Area, the United Kingdom,
-      Switzerland and Moldova, analytics stays off unless you agree to it. It
+      Switzerland and Moldova, analytics stays off unless you agree to it (in
+      Google's consent form, shown at the first launch and again from
+      Settings, Privacy choices). It
       is never used for advertising.
     </p>
     <p>
@@ -195,7 +223,10 @@
       If you buy something in Orewalk, payment is processed by Google Play or
       the Apple App Store, and purchases are managed through RevenueCat. The
       Service Provider never receives or stores your payment card details.
-      Coins bought with real money cannot be traded between players.
+      RevenueCat receives your game account identifier and your purchase and
+      subscription history from the store, so your gems and Orewalk Plus
+      follow your account to a new device. Gems bought with real money cannot
+      be traded or given to other players.
     </p>
 
     <br /><strong>The map</strong>
@@ -228,11 +259,6 @@
           >Supabase</a
         >: the game server and database (hosted in the European Union,
         Frankfurt)
-      </li>
-      <li>
-        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer"
-          >Cloudflare</a
-        >: delivery of public leaderboards and map counts
       </li>
       <li>
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
@@ -318,14 +344,18 @@
       When you delete your account, your profile, cells, friendships, inbox,
       restrictions and the reports made against you are deleted from our
       servers, normally within 30 days, except where the law requires keeping
-      something longer. Local data is removed when you uninstall the
-      Application.
+      something longer. A record that one account invited another (two random
+      identifiers, nothing else) is kept so an invitation reward cannot be
+      claimed twice. Purchase records stay with Google Play, the App Store and
+      RevenueCat under their policies. Local data is removed when you
+      uninstall the Application, unless your Android device backs up app data
+      to your Google account.
     </p>
 
     <br /><strong>International data transfers</strong>
     <p>
       The game server is in the European Union. Some providers (for example
-      Google, RevenueCat and Cloudflare) may process data outside your country,
+      Google and RevenueCat) may process data outside your country,
       including in the United States. Transfers out of the EEA or the UK are
       protected by safeguards such as the European Commission's Standard
       Contractual Clauses or an adequacy decision.
@@ -343,7 +373,8 @@
     <p>
       All data is encrypted in transit. Access to the server data is limited
       to what each part of the game needs, and other players never receive the
-      identities on a cell, only counts. No security system can prevent every
+      identities on a cell, only counts (except the seller's game name and
+      code on a market offer). No security system can prevent every
       breach, but the Service Provider takes reasonable physical, electronic and
       procedural measures to protect your data.
     </p>
@@ -354,7 +385,7 @@
       way. Changes are posted on this page with a new effective date.
     </p>
     <br />
-    <p>This privacy policy is effective as of 2026-11-30</p>
+    <p>This privacy policy is effective as of 2026-12-01</p>
 
     <br /><strong>Contact</strong>
     <p>

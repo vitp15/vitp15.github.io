@@ -124,7 +124,7 @@ export const apps: App[] = [
     tintDark: '#16303a',
     android: { url: PLAY('com.vitpapps.orewalk'), live: true },
     ios: { url: APPSTORE('6827255050'), live: false },
-    shots: 8,
+    shots: 10,
     legal: LEGAL,
   },
   {

@@ -46,7 +46,7 @@ export const apps: App[] = [
     storeName: 'MoneyManager: Expense Tracker',
     tagline: 'Expenses, budgets and 150+ currencies, in sync.',
     description:
-      'Track expenses and income in seconds, set monthly budgets linked to categories, keep accounts in different currencies with up-to-date rates, and see where the money goes in reports and forecasts. The first version shipped on Google Play in Java with Firebase sync. The second is a Flutter rewrite for Android and iOS with local-first sync, shared spaces for families and AI-assisted capture of transactions from bank notifications.',
+      'Track expenses and income in seconds, set monthly budgets linked to categories, keep accounts in different currencies with up-to-date rates, and see where the money goes in reports and forecasts. The first version shipped on Google Play in Java with Firebase sync. Version 2, now on Google Play, is a Flutter rewrite for Android and iOS with local-first sync, shared spaces for families and AI-assisted capture of transactions from bank notifications.',
     bullets: [
       'Shared spaces: a family or a couple keeps one budget, with per-member permissions.',
       'Transactions captured from bank notifications and confirmed with one tap, so nothing is typed twice.',
@@ -59,14 +59,14 @@ export const apps: App[] = [
     since: 2025,
     kind: 'app',
     status: 'live',
-    statusLine: 'Version 1 is on Google Play. Version 2, for Android and iOS, is in development.',
+    statusLine: 'Version 2 is live on Google Play. The App Store release is in the works.',
     color: '#1e8f69',
     colorDark: '#5fd3a6',
     tint: '#e2f4ec',
     tintDark: '#1d3330',
     android: { url: PLAY('com.vitpapps.moneymanager'), live: true },
-    ios: { url: '', live: false },
-    shots: 8,
+    ios: { url: APPSTORE('6819592216'), live: false },
+    shots: 10,
     legal: LEGAL,
   },
   {

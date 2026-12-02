@@ -8,5 +8,5 @@
   "interstitial_min_gap_s": 360,
   "rewarded_per_hour_cap": 6,
   "review_after_requests": 5,
-  "min_version": "0.0.0"
+  "min_version": "1.0.5"
 }

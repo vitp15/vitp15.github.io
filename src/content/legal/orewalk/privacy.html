@@ -189,6 +189,17 @@
       Service Provider adjust game values, such as how often ads may appear,
       without an update; it reads your country, language and device version.
     </p>
+    <p>
+      To keep the shared market and the leaderboards fair, the Application
+      (from version 1.0.1) uses Firebase App Check to confirm that requests to
+      the game server come from the genuine app on a genuine device: on Android
+      through Google Play Integrity, on iPhone through Apple's App Attest (or
+      DeviceCheck). Google or Apple checks the app and the device and returns a
+      short-lived token; the game server verifies it and keeps only whether and
+      when your account passed the check. The game server also compares the
+      progress your game reports with what the game allows in the time that
+      passed, and notes walks with unusual patterns, to detect cheating.
+    </p>
 
     <br /><strong>Advertising</strong>
     <p>
@@ -264,8 +275,8 @@
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
           >Google</a
         >: Google Play Services, Google Analytics for Firebase, Firebase
-        Crashlytics, Firebase Remote Config, Google Play Games, Sign in with
-        Google
+        Crashlytics, Firebase Remote Config, Firebase App Check with Google Play
+        Integrity, Google Play Games, Sign in with Google
       </li>
       <li>
         <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer"
@@ -280,7 +291,8 @@
       <li>
         <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer"
           >Apple</a
-        >: Sign in with Apple, Game Center and App Store purchases (iOS)
+        >: Sign in with Apple, Game Center, App Attest and App Store purchases
+        (iOS)
       </li>
       <li>
         <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer"
@@ -385,7 +397,7 @@
       way. Changes are posted on this page with a new effective date.
     </p>
     <br />
-    <p>This privacy policy is effective as of 2026-12-01</p>
+    <p>This privacy policy is effective as of 2026-12-03</p>
 
     <br /><strong>Contact</strong>
     <p>

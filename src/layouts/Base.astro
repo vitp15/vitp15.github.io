@@ -9,10 +9,14 @@ interface Props {
   description?: string;
   noindex?: boolean;
   image?: string;
+  /** The link preview's size (og:image:width/height), when known. */
+  imageSize?: { width: number; height: number };
   /** Per-app accent colours; set on <html> so every component can use var(--app). */
   accent?: { light: string; dark: string; tintLight: string; tintDark: string };
 }
-const { title, description = site.description, noindex = false, image = '/img/photo.jpg', accent } = Astro.props;
+const { title, description = site.description, noindex = false, image = '/img/photo.jpg', imageSize, accent } = Astro.props;
+const imageUrl = new URL(image, Astro.site).href;
+const imageType = image.endsWith('.jpg') ? 'image/jpeg' : image.endsWith('.png') ? 'image/png' : undefined;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const accentVars = accent
   ? `--app-light:${accent.light};--app-dark:${accent.dark};--tint-light:${accent.tintLight};--tint-dark:${accent.tintDark}`
@@ -35,7 +39,12 @@ const accentVars = accent
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta property="og:image" content={imageUrl} />
+    {imageType && <meta property="og:image:type" content={imageType} />}
+    {imageSize && <meta property="og:image:width" content={String(imageSize.width)} />}
+    {imageSize && <meta property="og:image:height" content={String(imageSize.height)} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imageUrl} />
     <meta name="theme-color" content="#0a0d14" />
     <script is:inline>
       // Theme: dark for everyone; light only after the visitor picks it (saved).

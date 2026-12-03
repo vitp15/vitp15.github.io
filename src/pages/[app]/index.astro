@@ -4,15 +4,21 @@ import StoreButtons from '../../components/StoreButtons.astro';
 import Shots from '../../components/Shots.astro';
 import { apps } from '../../data/apps';
 import { support } from '../../data/support';
+import { existsSync } from 'node:fs';
 
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
 }
 const { app } = Astro.props;
 const accent = { light: app.color, dark: app.colorDark, tintLight: app.tint, tintDark: app.tintDark };
+// The link preview: a 1200x630 JPEG with what matters in its centre square (chat apps crop the
+// preview square, and some show no WebP) when the app has one, else its store feature graphic.
+const og = existsSync(`public/img/apps/${app.slug}/og.jpg`);
+const ogImage = og ? `/img/apps/${app.slug}/og.jpg` : `/img/apps/${app.slug}/feature.webp`;
+const ogSize = og ? { width: 1200, height: 630 } : undefined;
 ---
 
-<Base title={`${app.name}: ${app.tagline}`} description={app.description} image={`/img/apps/${app.slug}/feature.webp`} accent={accent}>
+<Base title={`${app.name}: ${app.tagline}`} description={app.description} image={ogImage} imageSize={ogSize} accent={accent}>
   <section class="hero">
     <div class="wrap">
       <img class="icon" src={`/img/apps/${app.slug}/icon.webp`} width="128" height="128" alt="" />

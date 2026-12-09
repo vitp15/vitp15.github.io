@@ -3,7 +3,7 @@
       This privacy policy applies to the Huglet app (hereinafter "Application")
       for iOS and Android mobile devices, developed by Vadim Plămădeală
       (hereinafter "Service Provider") as a Freemium service. This service is
-      provided "AS IS". Last updated: 26 November 2026.
+      provided "AS IS". Last updated: 9 December 2026.
     </p>
 
     <br /><strong>The short version</strong>
@@ -79,7 +79,10 @@
       </li>
       <li>
         <strong>Push token</strong> — a Firebase Cloud Messaging / Apple Push
-        token so we can deliver a hug to your device and refresh your widget.
+        token so we can deliver a hug to your device and refresh your widget,
+        and send a few reminders: the evening streak reminder (you can turn it
+        off in Settings), and a single reminder when an invite you created is
+        still unused a day later.
       </li>
       <li>
         <strong>Diagnostics and usage</strong> — crash reports and basic usage
@@ -89,14 +92,20 @@
       <li>
         <strong>Purchases</strong> — if you buy Huglet Plus, our payments partner
         RevenueCat and the app stores process the purchase and tell us whether
-        your subscription is active. We never see your card details.
+        your subscription is active. We never see your card details. Our usage
+        analytics count the steps of a purchase (which plan, and whether it went
+        through, was cancelled or failed, with the store's reason), never who
+        you are or how you paid.
       </li>
       <li>
         <strong>Server logs</strong> — our hosting providers keep short-lived
         technical logs (such as IP address and request time) for security and
         abuse prevention. When you enter an invite code, we record the attempt
         with a one-way hash of your network address for 24 hours, so nobody can
-        guess codes by trying many of them.
+        guess codes by trying many of them. On Android, if you install Huglet
+        from an invite page's Google Play button, Google Play passes that
+        invite's code to the app, which uses it once to connect you after you
+        choose a name; nothing else about the install is used.
       </li>
     </ul>
 

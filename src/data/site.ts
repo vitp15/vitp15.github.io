@@ -4,7 +4,7 @@ export const site = {
   handle: 'vitp',
   handleMeaning: 'Vadim IT Plămădeală',
   location: 'Romania',
-  codingSince: 2020,
+  codingSince: 2019,
   workingSince: 2024,
   role: 'Full-stack software engineer',
   url: 'https://vitp15.github.io',

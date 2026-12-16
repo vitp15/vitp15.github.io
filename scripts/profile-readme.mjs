@@ -48,7 +48,7 @@ const readme = `<h1 align="center">${site.name}</h1>
   <a href="mailto:${site.email}">${site.email}</a>
 </p>
 
-I can take a problem from the first conversation to production: choose the stack, design the architecture and the CI/CD, implement and ship. Writing code since ${site.codingSince}, production software since ${site.workingSince}.
+I can take a problem from the first conversation to production: choose the stack, design the architecture and the CI/CD, implement and ship. Building apps since ${site.codingSince}, production software since ${site.workingSince}.
 
 ## Apps and games
 

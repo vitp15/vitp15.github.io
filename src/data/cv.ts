@@ -2,6 +2,7 @@
 // (scripts/cv-pdf.mjs) both render from this file.
 
 import { apps } from './apps.ts';
+import { site } from './site.ts';
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const word = (n: number) => WORDS[n] ?? String(n);
@@ -21,8 +22,8 @@ export const person = {
 };
 
 export const summary =
-  'Full-stack engineer with a Computer Science degree, writing production software since 2024 and shipping ' +
-  'projects since high school (2020). I can take a problem from the first conversation to production: choose the ' +
+  'Full-stack engineer with a Computer Science degree, writing production software since 2024 and building ' +
+  `apps since ${site.codingSince}. I can take a problem from the first conversation to production: choose the ` +
   'stack, design the architecture and the CI/CD, implement and ship. At Colete-Online I develop and maintain the ' +
   'shipping integrations for four e-commerce platforms, work on the Angular and Node.js platform behind them and ' +
   'lead small teams on selected projects. On my own time I design, build and publish mobile apps and games for ' +

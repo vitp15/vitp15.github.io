@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
 const stats = [
   { n: year - site.codingSince, suffix: '+', label: 'years writing code', sub: `since ${site.codingSince}, 11th grade`, count: true },
   { n: year - site.workingSince, suffix: '', label: 'years of production software', sub: `since ${site.workingSince}, freelance first, then two companies`, count: true },
-  { n: figures.apps, suffix: '', label: 'apps and games', sub: [figures.live && `${figures.live} on Google Play`, figures.beta && `${figures.beta} in testing`, figures.soon && `${figures.soon} on the way`].filter(Boolean).join(', '), count: true },
+  { n: figures.apps, suffix: '', label: 'apps and games', sub: [figures.live && `${figures.live} on Google Play`, figures.appStore && `${figures.appStore} on the App Store`, figures.beta && `${figures.beta} in testing`, figures.soon && `${figures.soon} on the way`].filter(Boolean).join(', '), count: true },
 ];
 const logos = [
   ['typescript', 'TypeScript'], ['angular', 'Angular'], ['nodedotjs', 'Node.js'], ['php', 'PHP'], ['flutter', 'Flutter'],
@@ -22,7 +22,7 @@ const logos = [
 const work = [
   {
     job: experience[0],
-    text: 'Parcel delivery for online shops: couriers, lockers and the integrations that connect them to a store’s checkout. I develop and maintain the shipping modules for WooCommerce, PrestaShop, Magento 2 and OpenCart and the PHP library they share, and work full-stack on the Angular and Node.js platform behind them: public API, Prisma and MySQL, Redis, payments. I set up the CI/CD and Playwright suites across the repositories, conducted technical interviews for the 2026 interns, prototyped a locker scanning station in Python and did C++ work on a real helicopter project.',
+    text: 'Parcel delivery for online shops: couriers, lockers and the integrations that connect them to a store’s checkout. I develop and maintain the shipping modules for WooCommerce, PrestaShop, Magento 2 and OpenCart and the PHP library they share, and work full-stack on the Angular and Node.js platform behind them: public API, Prisma and MySQL, Redis, payments. On selected projects and tasks I lead small teams: planning and splitting the work, code review, unblocking teammates. I set up the CI/CD and Playwright suites across the repositories, conducted technical interviews for the 2026 interns, prototyped a locker scanning station in Python and did C++ work on a real helicopter project.',
   },
   {
     job: experience[1],
@@ -73,7 +73,7 @@ const work = [
       <div class="tile now">
         <p class="label"><span class="dot"></span>now</p>
         <h3>Full-stack engineer at Colete-Online</h3>
-        <p class="muted">Shipping modules for four e-commerce platforms and the Angular + Node.js platform behind them.</p>
+        <p class="muted">Shipping modules for four e-commerce platforms and the Angular + Node.js platform behind them. Leading small teams on selected projects.</p>
         <a href="#work">What I do there</a>
       </div>
 

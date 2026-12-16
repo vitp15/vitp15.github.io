@@ -308,6 +308,7 @@ export const bySlug = (slug: string) => apps.find((a) => a.slug === slug);
 export const figures = {
   apps: apps.length,
   live: apps.filter((a) => a.status === 'live').length,
+  appStore: apps.filter((a) => a.ios.live).length,
   beta: apps.filter((a) => a.status === 'beta').length,
   soon: apps.filter((a) => a.status === 'soon').length,
   languages: Math.max(...apps.map((a) => a.languages)),

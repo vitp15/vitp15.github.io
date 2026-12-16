@@ -76,7 +76,7 @@ li{margin:0 0 0.55mm;padding-left:0.4mm}
 .stack::before{content:"Stack: ";font-weight:700;color:#1b2230}
 .kind{font-weight:500;color:#3b4656;font-size:9.2pt}
 .kind::before{content:"– "}
-.product{margin-bottom:2mm}
+.product{margin-bottom:1.5mm}
 .stack-inline{color:#3b4656}
 .summary{margin:0}
 .skills{margin:0;display:grid;grid-template-columns:37mm 1fr;row-gap:0.9mm;column-gap:3mm}

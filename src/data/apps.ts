@@ -75,11 +75,12 @@ export const apps: App[] = [
     storeName: 'Huglet: Couple Widget & Notes',
     tagline: 'Draw something. It lands on their home screen.',
     description:
-      'A small app for two people. Send a drawing or a note to your person’s home-screen widget, send a touch they can feel and, on Android, change their wallpaper. The person receiving decides what you may send, sets daily limits and quiet hours, and can pause or block at any time. For adults, 18 and older.',
+      'A small app for two people. Send a drawing or a note to your person’s home-screen widget, with a sound if you like, send a touch they can feel and, on Android, change their wallpaper, which can move in 3D and draw itself. The person receiving decides what you may send, sets daily limits and quiet hours, and can pause or block at any time. For adults, 18 and older.',
     bullets: [
       'The canvas is exactly the size of their widget. Press send and it appears on their screen.',
       'Recorded touches play back as vibration patterns, so a tap feels like your tap.',
-      'Remote wallpaper on Android, with permission. iPhone limits are stated plainly in the app.',
+      'A voice, a sound or a song link can come with a hug: a ▶ on their widget plays it. Opened in the app, a hug draws itself again, letter by letter.',
+      'Remote wallpaper on Android, with permission, that moves in 3D as the phone tilts. iPhone limits are stated plainly in the app.',
       'Consent, limits and quiet hours are enforced on the server and are always free.',
     ],
     stack: ['Flutter', 'Dart', 'Supabase', 'Firebase Cloud Messaging', 'WidgetKit', 'Android AppWidget', 'AdMob', 'In-app purchases'],

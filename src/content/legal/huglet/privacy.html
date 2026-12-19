@@ -3,15 +3,15 @@
       This privacy policy applies to the Huglet app (hereinafter "Application")
       for iOS and Android mobile devices, developed by Vadim Plămădeală
       (hereinafter "Service Provider") as a Freemium service. This service is
-      provided "AS IS". Last updated: 9 December 2026.
+      provided "AS IS". Last updated: 19 December 2026.
     </p>
 
     <br /><strong>The short version</strong>
     <p>
       Huglet connects you with a person you choose so you can send little
       things to their phone — a drawing or note that appears in their
-      home-screen widget, a recorded "touch" (a vibration pattern), and, on
-      Android, a wallpaper. To make that work, Huglet uses an account and a
+      home-screen widget (with a sound, if you add one), a recorded "touch" (a
+      vibration pattern), and, on Android, a wallpaper. To make that work, Huglet uses an account and a
       server. We store only what's needed to deliver your hugs and we never sell
       your data for money. The free version shows ads; Huglet Plus removes them
       (see Advertising below). The person you connect with controls exactly what
@@ -35,7 +35,10 @@
         <strong>Profile</strong> — a display name and emoji you choose, your
         device platform (iOS/Android), your time zone, and your widget sizes, so
         the sender can draw at the exact size you'll see, and your quiet hours
-        and streak days follow your local time. This is not your legal name unless you type it.
+        and streak days follow your local time. On Android, whether you have
+        turned on Huglet's 3D wallpaper (and on which screens), so the person
+        sending you a wallpaper knows whether it will move. This is not your
+        legal name unless you type it.
       </li>
       <li>
         <strong>Connections (pairs)</strong> — who you are connected with and the
@@ -44,10 +47,16 @@
       </li>
       <li>
         <strong>Content you send</strong> — drawings, notes, stickers, photos
-        you add to a hug (Huglet Plus), recorded touch patterns (a timeline of
-        vibration strengths — never audio), and (Android) wallpapers, plus when
-        each item was sent and delivered. A hug is sent as one finished picture,
-        so a photo you add travels inside it, at the size of the widget.
+        you add to a hug (Huglet Plus), sounds you add to a hug (since version
+        1.0.9: a voice recording you make, a short sound file you choose, or a
+        link to a song), recorded touch patterns (a timeline of vibration
+        strengths — never audio), and (Android) wallpapers, plus when each item
+        was sent and delivered. A hug is sent as one finished picture, so a
+        photo you add travels inside it, at the size of the widget. Since
+        version 1.0.9 the picture also carries how the hug was made (the order
+        and timing of its lines, its words and stickers, its sound, and, for a
+        wallpaper, how it moves), so the other person's app can draw it again
+        and, on their 3D wallpaper, move it.
         Drawings and wallpapers are stored as images on our server so they can be
         delivered and, for Huglet Plus, kept in your history. When neither of
         you has Huglet Plus, a picture is removed from our server an hour after
@@ -88,6 +97,9 @@
         <strong>Diagnostics and usage</strong> — crash reports and basic usage
         analytics (Firebase Crashlytics / Analytics), tied to a random app
         identifier rather than your name, to fix bugs and improve the app.
+        They count which features are used (for example that a sound was
+        added or played, or that the 3D wallpaper was turned on), never what a
+        hug shows or says.
       </li>
       <li>
         <strong>Purchases</strong> — if you buy Huglet Plus, our payments partner
@@ -111,8 +123,8 @@
 
     <br /><strong>End-to-end encryption</strong>
     <p>
-      Drawings, notes, photos, touch patterns and wallpapers are encrypted on the
-      sender's phone and can be opened only on the phones of the two people in
+      Drawings, notes, photos, sounds, touch patterns and wallpapers are
+      encrypted on the sender's phone and can be opened only on the phones of the two people in
       the connection. Each account has its own pair of keys: the private key is
       kept on your phone, and our server stores the public key and the encrypted
       content (and, with Huglet Plus, a locked copy of your private key,
@@ -187,9 +199,16 @@
         approximate location from your IP address, as described above.)
       </li>
       <li>
-        We do not use your microphone. The camera opens only when you choose to
-        take a photo for a hug, and your photo library only when you choose a
-        photo; nothing is read from them otherwise.
+        The microphone is used only while you record a sound for a hug, after
+        you tap Record, and the recording goes only into that hug. The camera
+        opens only when you choose to take a photo for a hug, your photo
+        library only when you choose a photo, and your files only when you
+        choose a sound; nothing is read from them otherwise.
+      </li>
+      <li>
+        The phone's motion sensor (which way is down) moves a hug or Huglet's
+        3D wallpaper as you tilt your phone, only while one is on screen. It
+        is read on your phone and never sent anywhere.
       </li>
       <li>We do not show ads to the person receiving a hug, or on the widget.</li>
     </ul>
@@ -231,6 +250,12 @@
         — Google Play purchases, push delivery on Android, and Sign in with Google
       </li>
     </ul>
+    <p>
+      A link to a song in a hug opens, when the person who receives it taps
+      it, in the app or website it belongs to (for example Spotify, Apple
+      Music or YouTube), under that service's own privacy terms. Huglet sends
+      those services nothing.
+    </p>
     <p>
       Some of these providers (including Google and RevenueCat) may process data
       outside the European Economic Area, including in the United States. Where

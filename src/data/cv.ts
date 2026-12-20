@@ -4,10 +4,10 @@
 import { apps } from './apps.ts';
 import { site } from './site.ts';
 
-const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-const word = (n: number) => WORDS[n] ?? String(n);
-const onPlay = apps.filter((a) => a.android.live).length;
-const onAppStore = apps.filter((a) => a.ios.live).length;
+// One fixed phrase for the app count, with no separate App Store count, so it
+// does not need updating each time an app reaches iOS (owner's decision, 20 Dec 2026).
+const published = apps.filter((a) => a.android.live || a.ios.live).length;
+const appsPhrase = `${published} apps and games for Android and iOS`;
 
 export const person = {
   name: 'Vadim Plămădeală',
@@ -26,8 +26,8 @@ export const summary =
   `apps since ${site.codingSince}. I can take a problem from the first conversation to production: choose the ` +
   'stack, design the architecture and the CI/CD, implement and ship. At Colete-Online I develop and maintain the ' +
   'shipping integrations for four e-commerce platforms, work on the Angular and Node.js platform behind them and ' +
-  'lead small teams on selected projects. On my own time I design, build and publish mobile apps and games for ' +
-  `Android and iOS (Flutter, Godot), ${word(onPlay)} of them live on Google Play. ` +
+  'lead small teams on selected projects. On my own time I have designed, built and published ' +
+  `${appsPhrase} (Flutter, Godot). ` +
   'Comfortable moving between Java, TypeScript, Python, PHP and C++/embedded.';
 
 export type Job = {
@@ -100,10 +100,9 @@ export type Product = {
 };
 
 export const productsIntro =
-  'Mobile apps and games for Android and iOS, published under the VitpApps name as a solo developer: product ' +
+  `${appsPhrase}, published under the VitpApps name as a solo developer: product ` +
   'design, code, CI/CD to both stores, store listings in 18 languages, monetisation and legal compliance (GDPR, ' +
-  `App Tracking Transparency, data-deletion flows). ${word(onPlay)[0].toUpperCase() + word(onPlay).slice(1)} are live on Google Play` +
-  (onAppStore ? `, ${word(onAppStore)} also on the App Store.` : '.');
+  'App Tracking Transparency, data-deletion flows).';
 
 export const products: Product[] = [
   {

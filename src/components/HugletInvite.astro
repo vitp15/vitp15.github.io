@@ -70,7 +70,7 @@ const description = drawing ? t.ogDrawingDesc : t.ogDesc;
   a.btn + a.btn{margin-top:10px}
   a.btn.plain{background:var(--surface2); color:var(--text)}
   a.btn:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
-  .soon{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:10px}
+  .soon{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin:14px 0 10px}
   .soon b{display:block}
   .soon span{color:var(--muted); font-size:15px}
   .steps{text-align:start; margin:20px 0 0; padding:0; list-style:none; counter-reset:s}
@@ -200,30 +200,26 @@ const description = drawing ? t.ogDrawingDesc : t.ogDesc;
   // Google Play hands the code to the app at install (1.0.8+): the person only picks a name.
   var words = 'c=' + code + (drawing ? '&d=1' : '');
   var play = function (plain) { button(valid ? PLAY + '&referrer=' + encodeURIComponent(words) : PLAY, t.play, 'play', plain); };
-  // Without a code, "enter the code" would be a lie.
-  var byCode = valid ? t.steps : t.steps.slice(0, 1);
 
   if (isAndroid) {
     play();
     if (valid) steps([t.android1, t.android2]);
   } else if (isIOS) {
-    // Until Huglet is in the App Store its page there doesn't exist: say so. Apple itself is
-    // asked, so the button appears on the day it is published.
+    // Until Huglet is in the App Store its page there doesn't exist: say so, and nothing that
+    // can't be done yet (no store button, no code). Apple itself is asked, so the button appears
+    // on the day it is published.
     var ready = function (yes) {
-      $('stores').textContent = '';
       $('soon').hidden = yes;
+      $('code-row').hidden = !yes || !valid;
+      $('hint').hidden = !yes;
       if (yes) {
         button(APPSTORE, t.appstore, 'appstore');
-        if (valid) {
-          steps(byCode);
-          // These steps say "the code above".
-          $('steps').parentNode.insertBefore($('code-row'), $('steps'));
-        }
+        // iPhone passes nothing on at install: the same link, tapped again, connects them.
+        steps(valid ? [t.install, t.ios2] : [t.install]);
       } else {
         $('soon-title').textContent = t.soon;
         $('soon-hint').textContent = t.soonHint;
-        $('hint').hidden = true;
-        play(true);
+        if (drawing) $('sub').hidden = true;
       }
     };
     fetch('https://itunes.apple.com/lookup?id=6790552584')
@@ -234,8 +230,9 @@ const description = drawing ? t.ogDrawingDesc : t.ogDesc;
   }
 
   if (valid) {
-    $('code-row').hidden = false;
-    $('code-label').textContent = isAndroid ? t.codeBackup : t.codeLabel;
+    // On an iPhone it waits for Apple's answer (above).
+    $('code-row').hidden = isIOS;
+    $('code-label').textContent = isAndroid || isIOS ? t.codeBackup : t.codeLabel;
     $('code').textContent = code;
     $('copy').textContent = t.copy;
     $('copy').addEventListener('click', function () {

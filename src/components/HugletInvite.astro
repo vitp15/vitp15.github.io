@@ -1,0 +1,261 @@
+---
+// Huglet's invite page: /huglet/i/ (every link sent before 1.0.10), /huglet/i/<lang>/ and
+// /huglet/i/<lang>/d/ (a drawing waits). Chats read the preview from here without running
+// JavaScript, so the preview's language is the sender's, in the path; the page itself is then
+// shown in the reader's own language. The code travels as ?c=CODE.
+import strings from '../data/huglet-invite.json';
+
+interface Props { lang?: keyof typeof strings; drawing?: boolean }
+const { lang = 'en', drawing = false } = Astro.props;
+const t = strings[lang];
+const site = 'https://vitp15.github.io';
+const image = `${site}/img/apps/huglet/${drawing ? 'og-drawing' : 'og'}.jpg`;
+const title = drawing ? t.ogDrawing : t.ogTitle;
+const description = drawing ? t.ogDrawingDesc : t.ogDesc;
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FCF6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1418" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Huglet">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<!-- What matters sits in the centre square (most chat apps crop it square); a JPEG, since some
+     skip WebP. -->
+<meta property="og:image" content={image}>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={title}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content={image}>
+<style is:inline>
+  :root{
+    --ground:#FCF6F1; --surface:#FFFCF9; --surface2:#F5EAE2; --line:#EBDCD2;
+    --text:#33222A; --muted:#6E5B64; --brand:#C7485F; --on-brand:#FFFCF9;
+    --brand-container:#FBE1E6; --accent:#6C60C4; --paper:#FFFDF8; --frame:#33222A;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#1C1418; --surface:#281E24; --surface2:#332830; --line:#453641;
+      --text:#F3E8EC; --muted:#B3A2AB; --brand:#F0899C; --on-brand:#33121B;
+      --brand-container:#46242D; --accent:#A99BF0; --paper:#FFFDF8; --frame:#0F0A0D;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--ground); color:var(--text);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    min-height:100dvh; padding:20px 16px;
+  }
+  main{width:100%; max-width:420px; text-align:center}
+  .mark{display:flex; align-items:center; gap:8px; justify-content:center; color:var(--brand); font-weight:700; letter-spacing:.02em}
+  .phone{display:block; margin:14px auto 18px; width:148px; height:auto}
+  h1{font-size:25px; line-height:1.2; margin:0 0 8px; letter-spacing:-.01em; text-wrap:balance}
+  .sub{color:var(--muted); margin:0 auto 22px; text-wrap:balance}
+  a.btn{
+    display:block; padding:16px 20px; border-radius:16px; text-decoration:none;
+    font-weight:700; font-size:17px; background:var(--brand); color:var(--on-brand);
+  }
+  a.btn + a.btn{margin-top:10px}
+  a.btn.plain{background:var(--surface2); color:var(--text)}
+  a.btn:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+  .soon{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:10px}
+  .soon b{display:block}
+  .soon span{color:var(--muted); font-size:15px}
+  .steps{text-align:start; margin:20px 0 0; padding:0; list-style:none; counter-reset:s}
+  .steps li{counter-increment:s; position:relative; padding-inline-start:36px; margin-bottom:12px; color:var(--muted); font-size:15px}
+  .steps li::before{
+    content:counter(s); position:absolute; inset-inline-start:0; top:-1px; width:24px; height:24px; border-radius:50%;
+    background:var(--brand-container); color:var(--brand); font-size:13px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .code-row{
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px;
+    margin-top:18px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:14px;
+  }
+  .code-row > span{flex-basis:100%}
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:20px; font-weight:700; letter-spacing:.12em; color:var(--text)}
+  .copy{background:none; border:0; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; padding:8px 10px; border-radius:8px}
+  .copy:hover{background:var(--surface2)}
+  .foot,.hint{color:var(--muted); font-size:13px}
+  .hint{margin:16px 0 0}
+  .foot{margin:18px 0 0}
+  .foot a{color:var(--muted)}
+  [hidden]{display:none !important}
+
+  /* The drawing arrives on the home screen: its paper pops in, then the heart draws itself. */
+  .paper{fill:var(--paper); transform-box:fill-box; transform-origin:center; animation:pop 5s infinite both}
+  .heart{fill:none; stroke:#C7485F; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; animation:draw 5s infinite both}
+  @keyframes pop{0%,4%{transform:scale(0);opacity:0} 12%{transform:scale(1.08);opacity:1} 16%,94%{transform:none;opacity:1} 100%{transform:none;opacity:0}}
+  @keyframes draw{0%,16%{stroke-dashoffset:1;opacity:1} 17%{opacity:1} 55%,94%{stroke-dashoffset:0;opacity:1} 100%{stroke-dashoffset:0;opacity:0}}
+  @media (prefers-reduced-motion: reduce){.paper,.heart{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.3-9A5.2 5.2 0 0 1 12 6.8 5.2 5.2 0 0 1 21.3 12c-1.8 4.3-9.3 9-9.3 9z"/></svg>
+    Huglet
+  </div>
+
+  <svg class="phone" viewBox="0 0 148 176" aria-hidden="true">
+    <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--brand-container)"/><stop offset="1" style="stop-color:var(--surface2)"/></linearGradient></defs>
+    <path d="M14 176V28A22 22 0 0 1 36 6h76a22 22 0 0 1 22 22v148z" fill="var(--frame)" stroke="var(--line)"/>
+    <path d="M20 176V30a18 18 0 0 1 18-18h72a18 18 0 0 1 18 18v146z" fill="url(#s)"/>
+    <rect class="paper" x="32" y="30" width="84" height="84" rx="17"/>
+    <path class="heart" pathLength="1" d="M74 59C68 45 45 47 46 66c1 15 18 23 28 32 10-9 27-17 28-32 1-19-22-21-28-7"/>
+    <g opacity=".6">
+      <rect x="32" y="126" width="18" height="18" rx="5" fill="#6C60C4"/><rect x="54" y="126" width="18" height="18" rx="5" fill="#4F9D7A"/>
+      <rect x="76" y="126" width="18" height="18" rx="5" fill="#E0A13C"/><rect x="98" y="126" width="18" height="18" rx="5" fill="#C7485F"/>
+      <rect x="32" y="150" width="18" height="18" rx="5" fill="#E0A13C"/><rect x="54" y="150" width="18" height="18" rx="5" fill="#C7485F"/>
+      <rect x="76" y="150" width="18" height="18" rx="5" fill="#6C60C4"/><rect x="98" y="150" width="18" height="18" rx="5" fill="#4F9D7A"/>
+    </g>
+  </svg>
+
+  <h1 id="title">{drawing ? t.titleDrawing : t.title}</h1>
+  <p class="sub" id="sub">{drawing ? t.subDrawing : t.sub}</p>
+
+  <div class="soon" id="soon" hidden><b id="soon-title"></b><span id="soon-hint"></span></div>
+  <div id="stores"></div>
+  <ol class="steps" id="steps"></ol>
+  <div class="code-row" id="code-row" hidden>
+    <span id="code-label"></span>
+    <bdi class="code" id="code" dir="ltr"></bdi>
+    <button class="copy" id="copy" type="button"></button>
+  </div>
+  <p class="hint" id="hint"></p>
+  <p class="foot"><a id="privacy" href="/vitp-apps-policies/huglet/privacy">Privacy</a> · <a id="terms" href="/vitp-apps-policies/huglet/terms">Terms</a></p>
+</main>
+
+<script is:inline define:vars={{ strings, pageLang: lang, pageDrawing: drawing }}>
+(function () {
+  var lang = pageLang, drawing = pageDrawing;
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.vitpapps.huglet';
+  var APPSTORE = 'https://apps.apple.com/app/id6790552584';
+  // Says that the link was opened, in fixed words; no cookie, nothing about who (see the policy).
+  var COUNT = 'https://dozzwwjgfwyubnuczpqq.supabase.co/functions/v1/invite-visit';
+
+  var $ = function (id) { return document.getElementById(id); };
+  // The reader's own language when we have it, else the sender's.
+  var mine = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+    .map(function (l) { return l.slice(0, 2).toLowerCase(); })
+    .filter(function (l) { return Object.prototype.hasOwnProperty.call(strings, l); })[0];
+  if (mine) lang = mine;
+  var t = strings[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  // Anything that is not the app's unambiguous 8-character alphabet is no code at all.
+  var query = new URLSearchParams(location.search);
+  var code = (query.get('c') || '').trim().toUpperCase();
+  var valid = /^[A-HJ-NP-Z2-9]{8}$/.test(code);
+  drawing = valid && (drawing || query.get('d') === '1');
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = !isIOS && /Android/.test(ua);
+  var device = isIOS ? 'ios' : isAndroid ? 'android' : 'desktop';
+
+  function count(event, store) {
+    try {
+      navigator.sendBeacon(COUNT, JSON.stringify({ event: event, code: valid ? code : undefined, device: device, lang: lang, drawing: drawing, store: store }));
+    } catch (e) {}
+  }
+  count('open');
+
+  $('title').textContent = !valid ? t.titleNoCode : drawing ? t.titleDrawing : t.title;
+  $('sub').textContent = drawing ? t.subDrawing : t.sub;
+  $('privacy').textContent = t.privacy;
+  $('terms').textContent = t.terms;
+  $('hint').textContent = isIOS || isAndroid ? t.hint : t.hintDesktop;
+
+  function button(href, label, store, plain) {
+    var a = document.createElement('a');
+    a.className = 'btn' + (plain ? ' plain' : '');
+    a.href = href;
+    a.rel = 'noopener';
+    a.textContent = label;
+    a.addEventListener('click', function () { count('store', store); });
+    $('stores').appendChild(a);
+  }
+  function steps(list) {
+    $('steps').textContent = '';
+    list.forEach(function (text) {
+      var li = document.createElement('li');
+      li.textContent = text;
+      $('steps').appendChild(li);
+    });
+  }
+  // Google Play hands the code to the app at install (1.0.8+): the person only picks a name.
+  var words = 'c=' + code + (drawing ? '&d=1' : '');
+  var play = function (plain) { button(valid ? PLAY + '&referrer=' + encodeURIComponent(words) : PLAY, t.play, 'play', plain); };
+  // Without a code, "enter the code" would be a lie.
+  var byCode = valid ? t.steps : t.steps.slice(0, 1);
+
+  if (isAndroid) {
+    play();
+    if (valid) steps([t.android1, t.android2]);
+  } else if (isIOS) {
+    // Until Huglet is in the App Store its page there doesn't exist: say so. Apple itself is
+    // asked, so the button appears on the day it is published.
+    var ready = function (yes) {
+      $('stores').textContent = '';
+      $('soon').hidden = yes;
+      if (yes) {
+        button(APPSTORE, t.appstore, 'appstore');
+        if (valid) {
+          steps(byCode);
+          // These steps say "the code above".
+          $('steps').parentNode.insertBefore($('code-row'), $('steps'));
+        }
+      } else {
+        $('soon-title').textContent = t.soon;
+        $('soon-hint').textContent = t.soonHint;
+        $('hint').hidden = true;
+        play(true);
+      }
+    };
+    fetch('https://itunes.apple.com/lookup?id=6790552584')
+      .then(function (r) { return r.json(); })
+      .then(function (j) { ready(j.resultCount > 0); }, function () { ready(false); });
+  } else {
+    play(true);
+  }
+
+  if (valid) {
+    $('code-row').hidden = false;
+    $('code-label').textContent = isAndroid ? t.codeBackup : t.codeLabel;
+    $('code').textContent = code;
+    $('copy').textContent = t.copy;
+    $('copy').addEventListener('click', function () {
+      var done = function () {
+        $('copy').textContent = t.copied;
+        setTimeout(function () { $('copy').textContent = t.copy; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

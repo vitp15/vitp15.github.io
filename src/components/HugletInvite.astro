@@ -167,9 +167,13 @@ const description = drawing ? t.ogDrawingDesc : t.ogDesc;
   var isAndroid = !isIOS && /Android/.test(ua);
   var device = isIOS ? 'ios' : isAndroid ? 'android' : 'desktop';
 
+  // Its country is counted (America/Mexico_City: Mexico), not the time zone.
+  var zone;
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+
   function count(event, store) {
     try {
-      navigator.sendBeacon(COUNT, JSON.stringify({ event: event, code: valid ? code : undefined, device: device, lang: lang, drawing: drawing, store: store }));
+      navigator.sendBeacon(COUNT, JSON.stringify({ event: event, code: valid ? code : undefined, device: device, lang: lang, tz: zone, drawing: drawing, store: store }));
     } catch (e) {}
   }
   count('open');

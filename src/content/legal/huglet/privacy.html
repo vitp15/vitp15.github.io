@@ -46,7 +46,7 @@
         days), so hugs reach the right person.
       </li>
       <li>
-        <strong>Your first drawing</strong> — since version 1.0.10 you can draw
+        <strong>Your first drawing</strong> — since version 1.1.0 you can draw
         something for a person, and add a photo to it, before the two of you
         are connected. It waits on our server, locked with Huglet's own key,
         and is passed on when your person connects. If nobody does, it is deleted once it is 30 days old and none
@@ -61,8 +61,9 @@
         button was tapped, together with that invite's code. This tells us how
         many invites are opened and lead to a connection. We set no cookies on
         that page, keep no name or network address with the visit, and delete
-        these counts after 90 days. On an iPhone, the page also asks Apple's
-        public App Store service whether Huglet is available there.
+        it after 90 days. We keep only totals per day (for example, how many
+        visits came from a country), with no invite code in them. On an
+        iPhone, the page also asks Apple's public App Store service whether Huglet is available there.
       </li>
       <li>
         <strong>Content you send</strong> — drawings, notes, stickers, photos
@@ -314,7 +315,8 @@
       delete them, so the person with Plus can see them again and put one back
       on their widget.
       A first drawing nobody has received is deleted as described above, and
-      the counts of invite page visits after 90 days.
+      each visit to the invite page after 90 days (daily totals without
+      invite codes stay).
       An account that has not been used for 24 months is deleted automatically,
       together with its data. You can delete individual items, or your whole
       account, at any time (see <a href="data-deletion">Delete Your Data</a>).

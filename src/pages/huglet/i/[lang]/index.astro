@@ -1,0 +1,10 @@
+---
+import HugletInvite from '../../../../components/HugletInvite.astro';
+import strings from '../../../../data/huglet-invite.json';
+
+export function getStaticPaths() {
+  return Object.keys(strings).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as keyof typeof strings;
+---
+<HugletInvite lang={lang} />

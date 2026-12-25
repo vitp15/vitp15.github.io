@@ -3,7 +3,7 @@
       This privacy policy applies to the Huglet app (hereinafter "Application")
       for iOS and Android mobile devices, developed by Vadim Plămădeală
       (hereinafter "Service Provider") as a Freemium service. This service is
-      provided "AS IS". Last updated: 19 December 2026.
+      provided "AS IS". Last updated: 25 December 2026.
     </p>
 
     <br /><strong>The short version</strong>
@@ -42,12 +42,32 @@
       </li>
       <li>
         <strong>Connections (pairs)</strong> — who you are connected with and the
-        invite codes used to connect (they expire after 7 days), so hugs reach
-        the right person.
+        invite codes used to connect (they expire after at most 30
+        days), so hugs reach the right person.
+      </li>
+      <li>
+        <strong>Your first drawing</strong> — since version 1.0.10 you can draw
+        something for a person, and add a photo to it, before the two of you
+        are connected. It waits on our server, locked with Huglet's own key,
+        and is passed on when your person connects. If nobody does, it is deleted once it is 30 days old and none
+        of your invites can still be used; you can also take it back at any
+        time, and it is deleted with your account.
+      </li>
+      <li>
+        <strong>Invite page</strong> — when someone opens an invite link in a
+        browser, we count the visit: the kind of device (Android, iPhone or
+        computer), the browser's language, the country when our hosting
+        provider tells us, whether a drawing waits, and whether the store
+        button was tapped, together with that invite's code. This tells us how
+        many invites are opened and lead to a connection. We set no cookies on
+        that page, keep no name or network address with the visit, and delete
+        these counts after 90 days. On an iPhone, the page also asks Apple's
+        public App Store service whether Huglet is available there.
       </li>
       <li>
         <strong>Content you send</strong> — drawings, notes, stickers, photos
-        you add to a hug (Huglet Plus), sounds you add to a hug (since version
+        you add to a hug (with Huglet Plus, or in the drawing you connect
+        with), sounds you add to a hug (since version
         1.0.9: a voice recording you make, a short sound file you choose, or a
         link to a song), recorded touch patterns (a timeline of vibration
         strengths — never audio), and (Android) wallpapers, plus when each item
@@ -116,8 +136,10 @@
         with a one-way hash of your network address for 24 hours, so nobody can
         guess codes by trying many of them. On Android, if you install Huglet
         from an invite page's Google Play button, Google Play passes that
-        invite's code to the app, which uses it once to connect you after you
-        choose a name; nothing else about the install is used.
+        invite's code to the app, which uses it to connect you after you
+        choose a name. From the same information the app notes, for our usage
+        analytics, only what kind of source the install came from (an invite,
+        an ad, a search in the store or something else).
       </li>
     </ul>
 
@@ -144,6 +166,14 @@
       nobody, including us, can open it; if you lose both, your encrypted
       history cannot be recovered. Your keys and their copies are deleted with
       your account.
+    </p>
+    <p>
+      <em>One exception, your first drawing.</em> A drawing you make for
+      a person before the two of you are connected, with the photo in it if you
+      add one, cannot be locked for their phone yet. We keep it locked with Huglet's own key, which exists only in the
+      secret settings of our server functions, and pass it on when your person
+      connects; someone with access to those secrets could open it. Everything
+      the two of you send afterwards is end-to-end encrypted.
     </p>
     <p>
       Older versions of the app do not encrypt. Hugs between you and someone
@@ -283,6 +313,8 @@
       of you has Plus, the pictures and history between you are kept until you
       delete them, so the person with Plus can see them again and put one back
       on their widget.
+      A first drawing nobody has received is deleted as described above, and
+      the counts of invite page visits after 90 days.
       An account that has not been used for 24 months is deleted automatically,
       together with its data. You can delete individual items, or your whole
       account, at any time (see <a href="data-deletion">Delete Your Data</a>).

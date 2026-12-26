@@ -1,6 +1,6 @@
 {
   "ads_enabled": true,
-  "banner_enabled": true,
+  "banner_enabled": false,
   "banner_position": "bottom",
   "banner_rollout_percent": 100,
   "ads_grace_requests": 5,

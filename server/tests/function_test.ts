@@ -38,7 +38,7 @@ Deno.test("a visit is counted in fixed words", async () => {
     status: 204,
     counted: {
       p_app: "mathine", p_page: "app", p_event: "open", p_source: "tiktok", p_device: "android",
-      p_country: "MX", p_lang: "es",
+      p_country: "MX", p_post: null, p_lang: "es",
     },
   });
 });
@@ -48,6 +48,14 @@ Deno.test("an unknown language or time zone is left out, the visit counts", asyn
   eq([counted?.p_country, counted?.p_lang], [null, null]);
   const { counted: other } = await post({ ...VISIT, lang: "<script>", tz: { a: 1 } });
   eq([other?.p_country, other?.p_lang], [null, null]);
+});
+
+Deno.test("the post the link was in, when it is a short name", async () => {
+  eq((await post({ ...VISIT, post: "taxi-s11" })).counted?.p_post, "taxi-s11");
+  for (const wrong of ["", "Taxi", "a b", "<script>", "x".repeat(33), { a: 1 }, 7]) {
+    const { status, counted } = await post({ ...VISIT, post: wrong });
+    eq([status, counted?.p_post], [204, null]);
+  }
 });
 
 Deno.test("any other word is refused", async () => {

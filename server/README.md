@@ -2,18 +2,20 @@
 
 The other end of `src/scripts/visits.ts`. It keeps one table, `site_visits`:
 how many times each page was opened and each store button tapped, per day, app,
-page, source, kind of device, country and language. There is no row per visitor;
+page, source, post, kind of device, country and language. There is no row per visitor;
 the visitor's address is not looked at, and the time zone the browser says is
 turned into a country and dropped.
 
-It depends on nothing else, so any Supabase project can hold it.
+It depends on nothing else, so any Supabase project can hold it. Since 27 December
+2026 it is in Huglet's project, next to the app's own tables and apart from them;
+Huglet's deploys leave it alone.
 
 ## Limits
 
 The endpoint is public. Only `https://vitp15.github.io` is answered, bodies over
 1 KB and words outside `lists.ts` are refused, and the usual robots are ignored.
 One app, event and source counts to 20,000 a day, and a day has about 2,000 rows
-at most (after that new ones lose their country and language).
+at most (after that new ones lose their post, country and language).
 
 An `open` is a page load, not a person: a reload counts again.
 
@@ -26,10 +28,10 @@ An `open` is a page load, not a person: a reload counts again.
 
    ```bash
    curl -i https://<ref>.supabase.co/functions/v1/site-visit -H 'Origin: https://vitp15.github.io' \
-     -A 'deploy check' -d '{"app":"mathine","event":"open","source":"other","device":"desktop"}'
+     -A 'deploy check' -d '{"app":"mathine","event":"open","source":"other","post":"deploy-check","device":"desktop"}'
    ```
    ```sql
-   delete from site_visits where app = 'mathine' and source = 'other' and country = '' and lang = '';
+   delete from site_visits where post = 'deploy-check';
    ```
 4. Put `https://<ref>.supabase.co/functions/v1/site-visit` in `ENDPOINT`
    (`src/scripts/visits.ts`) and publish the site.

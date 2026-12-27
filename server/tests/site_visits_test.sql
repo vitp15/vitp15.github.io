@@ -39,7 +39,17 @@ begin
     where source = 'instagram'), '');
   perform pg_temp.eq('nothing about who, and no time of day', (select string_agg(column_name, ' ' order by ordinal_position)
     from information_schema.columns where table_schema = 'public' and table_name = 'site_visits'),
-    'day app page event source device country lang count');
+    'day app page event source post device country lang count');
+end $$;
+
+do $$
+begin
+  perform public.site_visit('mathine', 'app', 'open', 'reddit', 'android', 'MX', 'es', 'mathine-2027');
+  perform public.site_visit('mathine', 'app', 'open', 'reddit', 'android', 'MX', 'es', 'mathine-s8');
+  perform public.site_visit('mathine', 'app', 'open', 'reddit', 'android', 'MX', 'es');
+  perform pg_temp.eq('two posts of one source are counted apart, and a link without one too',
+    (select string_agg(post || ':' || count, ' ' order by post) from public.site_visits where source = 'reddit'),
+    ':1 mathine-2027:1 mathine-s8:1');
 end $$;
 
 -- What a day can add up to.
@@ -75,12 +85,16 @@ begin
   end loop;
   perform pg_temp.eq('2,000 different rows a day, and one more without country and language',
     (select count(*) from public.site_visits), 2001::bigint);
+  perform public.site_visit('solvyx', 'app', 'open', 'x', 'ios', 'ZZ', 'fr', 'a-post');
+  n := n + 1;
+  perform pg_temp.eq('...or without the post', (select count(*) from public.site_visits where post <> ''), 0::bigint);
   perform pg_temp.eq('...every visit is still counted', pg_temp.total('solvyx', 'open'), n::bigint);
   perform public.site_visit('solvyx', 'app', 'open', 'x', 'ios', 'AA', 'en');
   perform pg_temp.eq('...and a row that exists keeps its country', (select count from public.site_visits
     where country = 'AA' and lang = 'en'), 2);
 end $$;
 
+truncate public.site_visits;  -- a full day drops the post before looking at it
 do $$
 begin
   perform pg_temp.refused('an unknown event', $q$select public.site_visit('solvyx', 'app', 'buy', 'x', 'ios')$q$);
@@ -88,6 +102,8 @@ begin
   perform pg_temp.refused('an app that is not a slug', $q$select public.site_visit('<b>', 'app', 'open', 'x', 'ios')$q$);
   perform pg_temp.refused('a source that is an address',
     $q$select public.site_visit('solvyx', 'app', 'open', 'https://x.com/someone', 'ios')$q$);
+  perform pg_temp.refused('a post that is not a short name',
+    $q$select public.site_visit('solvyx', 'app', 'open', 'x', 'ios', null, null, 'https://x.com/a')$q$);
   perform pg_temp.eq('row level security is on', (select relrowsecurity from pg_class
     where oid = 'public.site_visits'::regclass), true);
 end $$;

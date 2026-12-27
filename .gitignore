@@ -3,3 +3,4 @@ dist/
 .astro/
 *.log
 cv-out/
+server/supabase/.temp/

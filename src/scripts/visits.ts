@@ -1,10 +1,13 @@
 // Counts a page opened and its store buttons tapped, in fixed words: the app,
-// the page, where the visit came from, the kind of device, the browser's
-// language and its time zone (kept only as a country). No cookie, nothing
+// the page, where the visit came from (and which of our posts, when the link
+// says it), the kind of device, the browser's language and its time zone (kept only as a country). No cookie, nothing
 // stored, nothing about who. The other end is server/.
 
 /** The `site-visit` function's address. Empty: nothing is sent. */
-const ENDPOINT: string = '';
+const ENDPOINT: string = 'https://dozzwwjgfwyubnuczpqq.supabase.co/functions/v1/site-visit';
+
+/** App Store Connect's number for this developer: with it, Apple reports the source of the installs. Empty: left out. */
+const APPLE_PROVIDER: string = '';
 
 /** What `?s=` may say (the links in our profiles, posts and ads). */
 const SOURCES = ['tiktok', 'instagram', 'youtube', 'facebook', 'reddit', 'x', 'ads'];
@@ -27,9 +30,14 @@ function fromReferrer(referrer: string): string {
   return known ? known[0] : 'other';
 }
 
-const said = (new URLSearchParams(location.search).get('s') ?? '').toLowerCase();
+const params = new URLSearchParams(location.search);
+const said = (params.get('s') ?? '').toLowerCase();
 const tagged = SOURCES.includes(said) ? said : null;
 const source = tagged ?? fromReferrer(document.referrer);
+
+/** `?v=`: the post a link was put in, a short name we choose (`taxi-s11`). Only together with `?s=`. */
+const named = (params.get('v') ?? '').toLowerCase();
+const post = tagged && /^[a-z0-9-]{1,32}$/.test(named) ? named : '';
 
 const ua = navigator.userAgent;
 const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -45,7 +53,7 @@ function count(event: 'open' | 'play' | 'appstore', of = app) {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const lang = navigator.language.split('-')[0].toLowerCase();
-    navigator.sendBeacon(ENDPOINT, JSON.stringify({ app: of, page, event, source, device, lang, tz }));
+    navigator.sendBeacon(ENDPOINT, JSON.stringify({ app: of, page, event, source, post, device, lang, tz }));
   } catch {
     // Counting never gets in the way of the page.
   }
@@ -54,10 +62,17 @@ function count(event: 'open' | 'play' | 'appstore', of = app) {
 for (const button of document.querySelectorAll<HTMLAnchorElement>('a[data-store]')) {
   const store = button.dataset.store as 'play' | 'appstore';
   button.addEventListener('click', () => count(store, button.closest<HTMLElement>('[data-app]')?.dataset.app));
-  // Google Play keeps where the install came from, for its own reports.
+  // Both stores can keep where the install came from, for their own reports.
   if (tagged && store === 'play') {
     const url = new URL(button.href);
-    url.searchParams.set('referrer', `utm_source=${tagged}&utm_medium=social&utm_campaign=bio`);
+    url.searchParams.set('referrer', `utm_source=${tagged}&utm_medium=social&utm_campaign=${post || 'bio'}`);
+    button.href = url.href;
+  } else if (tagged && APPLE_PROVIDER) {
+    const url = new URL(button.href);
+    url.searchParams.set('pt', APPLE_PROVIDER);
+    // Apple takes at most 40 characters.
+    url.searchParams.set('ct', `${tagged}-${post || 'bio'}`.slice(0, 40));
+    url.searchParams.set('mt', '8');
     button.href = url.href;
   }
 }
@@ -67,6 +82,7 @@ if (tagged) {
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-keep-source] a[href^="/"]')) {
     const url = new URL(link.href);
     url.searchParams.set('s', tagged);
+    if (post) url.searchParams.set('v', post);
     link.href = url.href;
   }
 }

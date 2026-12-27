@@ -4,7 +4,7 @@
 // only totals per day are kept (migration 0001).
 //
 // Request:  POST { "app": "mathine", "page"?: "app", "event": "open"|"play"|"appstore",
-//                  "source": "tiktok"|…|"other"|"direct", "device": "android"|"ios"|"desktop",
+//                  "source": "tiktok"|…|"other"|"direct", "post"?: "taxi-s11", "device": "android"|"ios"|"desktop",
 //                  "lang"?: "ro", "tz"?: "Europe/Bucharest" }
 // Answer:   204, always, once the request makes sense.
 //
@@ -47,6 +47,9 @@ async function smallBody(req: Request): Promise<string | null> {
   }
   return await new Blob(parts as BlobPart[]).text();
 }
+
+/** The short name of one of our posts: letters, digits and dashes. Anything else is left out. */
+const POST = /^[a-z0-9-]{1,32}$/;
 
 const oneOf = (list: string[], word: unknown) => typeof word === "string" && list.includes(word) ? word : null;
 
@@ -94,6 +97,7 @@ export async function handle(req: Request, count: typeof add = add): Promise<Res
       p_source: source,
       p_device: device,
       p_country: countryOf(b.tz),
+      p_post: typeof b.post === "string" && POST.test(b.post) ? b.post : null,
       p_lang: typeof b.lang === "string" && LANGUAGES.has(b.lang) ? b.lang : null,
     });
   } catch (e) {

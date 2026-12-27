@@ -10,6 +10,7 @@ import { support } from '../../data/support';
       <ol class="crumbs"><li><a href="/">Home</a></li><li>Legal documents</li></ol>
       <h1>Legal documents</h1>
       <p class="muted intro">Every app published by Vadim Plămădeală (VitpApps) has its privacy policy, terms, data-deletion page and support page here. They apply to the Android and iOS versions alike.</p>
+      <p class="muted intro">The app pages of this site count visits and store-button taps as daily totals (source, the post it came from, kind of device, country, language), without cookies or anything that identifies you.</p>
       <div class="table">
         {apps.filter((a) => a.legal.length > 0).map((a) => (
           <div class="row" style={`--app-light:${a.color};--app-dark:${a.colorDark}`}>
@@ -24,7 +25,8 @@ import { support } from '../../data/support';
 
 <style>
   h1 { margin-bottom: 12px; }
-  .intro { max-width: 64ch; margin-bottom: 36px; }
+  .intro { max-width: 64ch; margin-bottom: 14px; }
+  .intro + .table { margin-top: 36px; }
   .table { border-top: 1px solid var(--line); }
   .row { display: grid; grid-template-columns: 220px 1fr; gap: 16px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: center; }
   .name { display: flex; align-items: center; gap: 12px; font-weight: 700; text-decoration: none; font-size: 1.1rem; }

@@ -25,7 +25,7 @@ deployed by GitHub Actions on every push to `main`.
 
 ## URLs that must not change
 
-These are read by the apps, the stores or AdMob and are kept byte-identical in `public/`:
+These are read by the apps, the stores or AdMob. The files are kept byte-identical in `public/`:
 
 - `/.well-known/assetlinks.json`, `/.well-known/apple-app-site-association` (deep links)
 - `/app-ads.txt` (AdMob)
@@ -37,14 +37,16 @@ These are read by the apps, the stores or AdMob and are kept byte-identical in `
 
 ## Where visits come from
 
-An app page counts that it was opened and that a store button was tapped, as
-totals per day: app, source, kind of device, country, language. No cookies,
-nothing stored in the browser, no address. The source is what the link says,
-`https://vitp15.github.io/mathine/?s=tiktok` (`tiktok`, `instagram`, `youtube`,
-`facebook`, `reddit`, `x` or `ads`), else the site the visitor came from, reduced to
-the same names; `other` is any other site (this one included), `direct` is when
-the browser says nothing. With `?s=` the Google Play button also passes the
-source to Google Play (`utm_source=tiktok&utm_medium=social&utm_campaign=bio`).
+An app page and Solvyx's duel page count that they were opened and that a store
+button was tapped, as totals per day: app, page, source, kind of device,
+country, language. No cookies, nothing stored in the browser, no address.
+
+The source is what the link says, `https://vitp15.github.io/mathine/?s=tiktok`
+(`tiktok`, `instagram`, `youtube`, `facebook`, `reddit`, `x` or `ads`), else the
+site the visitor came from, reduced to the same names; `other` is any other site
+(this one included), `direct` is when the browser says nothing. With `?s=` the
+Google Play button also passes the source to Google Play
+(`utm_source=tiktok&utm_medium=social&utm_campaign=bio`).
 
 ## Working on it
 

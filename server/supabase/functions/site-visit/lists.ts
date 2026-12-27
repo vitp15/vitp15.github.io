@@ -14,8 +14,8 @@ export const APPS = [
   "imnuri-tineret-cahul",
 ];
 
-/** The page it happened on: an app's own page. */
-export const PAGES = ["app"];
+/** The page it happened on: an app's own page, or Solvyx's duel link. */
+export const PAGES = ["app", "duel"];
 
 export const EVENTS = ["open", "play", "appstore"];
 

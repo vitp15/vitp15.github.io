@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import Shots from '../../components/Shots.astro';
+import VisitCount from '../../components/VisitCount.astro';
 import { apps } from '../../data/apps';
 import { support } from '../../data/support';
 import { existsSync } from 'node:fs';
@@ -62,6 +63,8 @@ const ogSize = og ? { width: 1200, height: 630 } : undefined;
       </aside>
     </div>
   </section>
+
+  <VisitCount app={app.slug} />
 </Base>
 
 <style>

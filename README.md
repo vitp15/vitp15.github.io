@@ -16,10 +16,12 @@ deployed by GitHub Actions on every push to `main`.
 | `src/data/support.ts` | Support page content per app. |
 | `src/content/legal/<app>/*.html` | Privacy, terms, data deletion (verbatim legal text; only the page chrome is a template). |
 | `src/pages/` | Routes. `[app]/` and `vitp-apps-policies/[app]/[doc]` are generated from the data files. |
+| `src/scripts/visits.ts` | Counts visits and store-button taps on the pages that have `<VisitCount>`; sends nothing while its `ENDPOINT` is empty. |
 | `src/layouts/Base.astro` | Document shell: theme script, fonts, nav, footer. |
 | `public/` | Served as-is. Includes the files other systems depend on (below). |
 | `scripts/cv-pdf.mjs` | Builds `public/cv/*.pdf` from `src/data/cv.ts` with headless Chrome. |
 | `scripts/check-urls.mjs` | Fails the build if any required URL is missing. |
+| `server/` | The other end of the visit counter: one SQL migration and one Supabase edge function, deployed by hand ([server/README.md](server/README.md)). |
 
 ## URLs that must not change
 
@@ -32,6 +34,17 @@ These are read by the apps, the stores or AdMob and are kept byte-identical in `
 - `/vitp-apps-policies/<app>/{privacy,terms,data-deletion}` (linked from the apps and the store listings)
 
 `scripts/check-urls.mjs` lists them all and runs in CI.
+
+## Where visits come from
+
+An app page counts that it was opened and that a store button was tapped, as
+totals per day: app, source, kind of device, country, language. No cookies,
+nothing stored in the browser, no address. The source is what the link says,
+`https://vitp15.github.io/mathine/?s=tiktok` (`tiktok`, `instagram`, `youtube`,
+`facebook`, `reddit`, `x` or `ads`), else the site the visitor came from, reduced to
+the same names; `other` is any other site (this one included), `direct` is when
+the browser says nothing. With `?s=` the Google Play button also passes the
+source to Google Play (`utm_source=tiktok&utm_medium=social&utm_campaign=bio`).
 
 ## Working on it
 

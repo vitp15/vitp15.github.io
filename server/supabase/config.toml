@@ -1,0 +1,6 @@
+# Only what deploying the function needs; no project is named here on purpose.
+project_id = "site-visits"
+
+[functions.site-visit]
+# Called by the public pages, which have no session.
+verify_jwt = false

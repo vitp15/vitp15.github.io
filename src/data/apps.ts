@@ -1,7 +1,8 @@
 // Every app I have published or am about to. This file feeds the home page,
 // /apps/, each /<slug>/ page, the support and legal pages, the URL checklist
 // and the GitHub profile README. Counts on the site are derived from it, so
-// adding an app here is the only edit needed.
+// adding an app here is the only edit needed, except for its visits to be
+// counted: the server keeps its own list (server/README.md).
 // Store buttons only render when `live` is true, so a link never 404s.
 
 export type Store = { url: string; live: boolean };

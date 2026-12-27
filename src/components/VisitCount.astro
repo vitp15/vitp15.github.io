@@ -1,0 +1,11 @@
+---
+// Put once on a page whose visits are counted (src/scripts/visits.ts). Its
+// store buttons say `data-store`, inside an element that says `data-app`.
+interface Props { app: string; page?: string }
+const { app, page = 'app' } = Astro.props;
+---
+
+<span hidden data-visit data-app={app} data-page={page}></span>
+<script>
+  import '../scripts/visits';
+</script>

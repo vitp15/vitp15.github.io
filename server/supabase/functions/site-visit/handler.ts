@@ -13,7 +13,7 @@
 // database limits what a day can add up to.
 
 import { countryOf } from "./country.ts";
-import { APPS, DEVICES, EVENTS, LANGUAGES, PAGES, SOURCES } from "./lists.ts";
+import { APPS, COLLECTIONS, DEVICES, EVENTS, LANGUAGES, PAGES, SOURCES } from "./lists.ts";
 
 const SITE = "https://vitp15.github.io";
 const MAX_BODY = 1000;
@@ -79,9 +79,9 @@ export async function handle(req: Request, count: typeof add = add): Promise<Res
   }
   if (BOTS.test(req.headers.get("user-agent") ?? "")) return answer(204);
 
-  const app = oneOf(APPS, b.app);
-  const page = oneOf(PAGES, b.page ?? "app");
   const event = oneOf(EVENTS, b.event);
+  const app = oneOf(event === "open" ? [...APPS, ...COLLECTIONS] : APPS, b.app);
+  const page = oneOf(PAGES, b.page ?? "app");
   const source = oneOf(SOURCES, b.source);
   const device = oneOf(DEVICES, b.device);
   if (!app || !page || !event || !source || !device) return answer(400);

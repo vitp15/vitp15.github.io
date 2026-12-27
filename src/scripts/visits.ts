@@ -62,6 +62,15 @@ for (const button of document.querySelectorAll<HTMLAnchorElement>('a[data-store]
   }
 }
 
+// The pages opened from this list came from the same place.
+if (tagged) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-keep-source] a[href^="/"]')) {
+    const url = new URL(link.href);
+    url.searchParams.set('s', tagged);
+    link.href = url.href;
+  }
+}
+
 // A page the browser loads ahead of time is opened only once it is shown.
 if ((document as { prerendering?: boolean }).prerendering) {
   document.addEventListener('prerenderingchange', () => count('open'), { once: true });

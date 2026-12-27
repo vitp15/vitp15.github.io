@@ -12,7 +12,7 @@ const inviteLangs = Object.keys(JSON.parse(readFileSync(new URL('../src/data/hug
 
 export const requiredPaths = [
   ...inviteLangs.flatMap((l) => [`/huglet/i/${l}/`, `/huglet/i/${l}/d/`]),
-  '/', '/apps/', '/cv/', '/cv/CV_Vadim_Plamadeala.pdf',
+  '/', '/apps/', '/games/', '/cv/', '/cv/CV_Vadim_Plamadeala.pdf',
   '/.well-known/assetlinks.json', '/.well-known/apple-app-site-association', '/app-ads.txt',
   '/solvyx/duel/', '/huglet/i/', '/mathine/join/',
   '/sliceward/config.json', '/sliceward/version.json',

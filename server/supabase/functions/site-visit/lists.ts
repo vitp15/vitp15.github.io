@@ -14,8 +14,11 @@ export const APPS = [
   "imnuri-tineret-cahul",
 ];
 
-/** The page it happened on: an app's own page, or Solvyx's duel link. */
-export const PAGES = ["app", "duel"];
+/** Pages of several apps: only opened, a tap on a store button there counts for its app. */
+export const COLLECTIONS = ["games"];
+
+/** The page it happened on: an app's own page, Solvyx's duel link, or /games/. */
+export const PAGES = ["app", "duel", "games"];
 
 export const EVENTS = ["open", "play", "appstore"];
 

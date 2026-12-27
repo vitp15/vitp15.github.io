@@ -30,6 +30,7 @@ These are read by the apps, the stores or AdMob. The files are kept byte-identic
 - `/.well-known/assetlinks.json`, `/.well-known/apple-app-site-association` (deep links)
 - `/app-ads.txt` (AdMob)
 - `/solvyx/duel/`, `/huglet/i/` (invite links opened by the apps)
+- `/games/` (linked from the social profiles)
 - `/sliceward/config.json`, `/sliceward/version.json`, `/impossible-taxi/config.json`, `/impossible-taxi/version.json` (remote config)
 - `/vitp-apps-policies/<app>/{privacy,terms,data-deletion}` (linked from the apps and the store listings)
 
@@ -37,9 +38,9 @@ These are read by the apps, the stores or AdMob. The files are kept byte-identic
 
 ## Where visits come from
 
-An app page and Solvyx's duel page count that they were opened and that a store
-button was tapped, as totals per day: app, page, source, kind of device,
-country, language. No cookies, nothing stored in the browser, no address.
+An app page, `/games/` and Solvyx's duel page count that they were opened and
+that a store button was tapped, as totals per day: app, page, source, kind of
+device, country, language. No cookies, nothing stored in the browser, no address.
 
 The source is what the link says, `https://vitp15.github.io/mathine/?s=tiktok`
 (`tiktok`, `instagram`, `youtube`, `facebook`, `reddit`, `x` or `ads`), else the
@@ -47,6 +48,9 @@ site the visitor came from, reduced to the same names; `other` is any other site
 (this one included), `direct` is when the browser says nothing. With `?s=` the
 Google Play button also passes the source to Google Play
 (`utm_source=tiktok&utm_medium=social&utm_campaign=bio`).
+
+`/games/` is the one link for the games' shared social accounts. A tap on a store
+button there counts for that game, and the game pages opened from it keep `?s=`.
 
 ## Working on it
 

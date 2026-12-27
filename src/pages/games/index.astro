@@ -1,0 +1,40 @@
+---
+// One link for the games' shared social accounts: /games/?s=tiktok. Seen
+// mostly on phones, inside TikTok's and Instagram's own browsers.
+import Base from '../../layouts/Base.astro';
+import AppCard from '../../components/AppCard.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import VisitCount from '../../components/VisitCount.astro';
+import { bySlug } from '../../data/apps';
+
+const games = ['impossible-taxi', 'sliceward', 'solvyx', 'mathine', 'orewalk'].map((slug) => bySlug(slug)!);
+---
+
+<Base title="Games by VitpApps" description={`${games.map((g) => g.name).join(', ')}: games for Android and iOS.`}>
+  <section class="games">
+    <div class="wrap">
+      <h1>Games by VitpApps</h1>
+      <p class="muted">Tap a game to see what it looks like, or go straight to the store.</p>
+      <ul class="list" data-keep-source>
+        {games.map((g) => (
+          <li style={`--app-light:${g.color};--app-dark:${g.colorDark}`}>
+            <AppCard app={g} />
+            <StoreButtons app={g} compact />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <VisitCount app="games" page="games" />
+</Base>
+
+<style>
+  .games { padding-block: clamp(26px, 6vw, 72px) clamp(40px, 7vw, 88px); }
+  h1 { font-size: clamp(1.9rem, 4.5vw, 3.2rem); margin-bottom: 10px; }
+  .list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 28px 20px; }
+  li { --app: var(--app-dark); display: flex; flex-direction: column; gap: 12px; }
+  :global(:root[data-theme='light']) li { --app: var(--app-light); }
+  /* The buttons under each card say where it is available. */
+  li :global(.card .meta) { display: none; }
+</style>

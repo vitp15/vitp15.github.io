@@ -60,6 +60,14 @@ Deno.test("any other word is refused", async () => {
   for (const body of ["", "not json", "null", "7"]) eq(await post(body), { status: 400, counted: null });
 });
 
+Deno.test("the games page is opened, its store taps belong to a game", async () => {
+  const games = { ...VISIT, app: "games", page: "games" };
+  eq((await post(games)).counted?.p_app, "games");
+  eq(await post({ ...games, event: "play" }), { status: 400, counted: null });
+  const { counted } = await post({ ...games, app: "mathine", event: "play" });
+  eq([counted?.p_app, counted?.p_page, counted?.p_event], ["mathine", "games", "play"]);
+});
+
 Deno.test("only the site, only POST, only a small body", async () => {
   eq(await post(VISIT, { origin: "https://example.com" }), { status: 403, counted: null });
   eq(await post(VISIT, { origin: "" }), { status: 403, counted: null });

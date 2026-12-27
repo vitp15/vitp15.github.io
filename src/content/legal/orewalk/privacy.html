@@ -186,12 +186,14 @@
       Play, an invitation or another link: one word, worked out on your
       device from what Google Play says); Google Analytics may also record in-app purchases made through
       Google Play or the App Store (product and price). It sends no name, no account identifier, no
-      coordinates and no cells, and it does not use the advertising
+      coordinates and no cells. On Android, where measuring our own ads is
+      allowed (see "Advertising" below), it can also be tied to your device's
+      advertising identifier; elsewhere, and on iPhone, it does not use that
       identifier. In the European Economic Area, the United Kingdom,
       Switzerland and Moldova, analytics stays off unless you agree to it (in
-      Google's consent form, shown at the first launch and again from
-      Settings, Privacy choices). It
-      is never used to choose or show you ads.
+      Google's consent form, where it is shown: at the first launch and again
+      from Settings, Privacy choices). It is never used to show you
+      personalized ads.
     </p>
     <p>
       Firebase Crashlytics collects crash reports (stack traces, device and
@@ -236,6 +238,36 @@
       use of your data for advertising and change your choice later. If you
       refuse, only non-personalized ads are shown.
     </p>
+    <p>
+      <strong>Measuring our own ads (Android, since version 1.2.7).</strong> We
+      advertise Orewalk through Google Ads. Where it is allowed, our analytics
+      tell Google that someone who came from one of our ads took a step in the
+      game: for example, that they opened it, chose a name or took their first
+      cell. Google recognizes this by your device's advertising identifier and
+      by the mark the ad left when you installed the game. This shows us which
+      ads bring people who really play, and lets Google Ads look for more of
+      them. These steps never include your location, your cells, your walks or
+      the name you chose, and we do not allow them to be used for personalized
+      ads. It works the same with Orewalk Plus.
+    </p>
+    <ul>
+      <li>
+        In the European Economic Area, the United Kingdom and Switzerland, this
+        is off unless you agree to it in Google's consent form.
+      </li>
+      <li>
+        In the United States, Moldova, Turkey and the other European countries
+        it is off.
+      </li>
+      <li>
+        The Application works out the country on your device, from its time zone,
+        region and language settings, never from your location.
+      </li>
+      <li>
+        Everywhere, you can limit it by deleting the advertising identifier in
+        your device settings.
+      </li>
+    </ul>
     <p>
       You can also reset your advertising identifier or opt out of ad
       personalization in your device settings.
@@ -296,6 +328,11 @@
         >: advertising
       </li>
       <li>
+        <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer"
+          >Google Ads</a
+        >: measuring our own ads (Android, see "Advertising")
+      </li>
+      <li>
         <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer"
           >RevenueCat</a
         >: purchase management
@@ -331,8 +368,8 @@
       The Service Provider processes your data to perform the contract with
       you (to run the game, your account, the shared world and your
       purchases); with your consent (location during an expedition,
-      personalized ads, tracking on iOS and, in the regions listed above,
-      analytics), which you can withdraw at any time; for its legitimate
+      personalized ads, measuring our own ads, tracking on iOS and, in the
+      regions listed above, analytics), which you can withdraw at any time; for its legitimate
       interests (to keep the game fair and secure, to prevent cheating and
       fraud, to fix crashes and to improve the game); and to comply with legal
       obligations. You can lodge a complaint with your data protection

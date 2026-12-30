@@ -139,7 +139,7 @@ export const apps: App[] = [
     bullets: [
       'A daily challenge identical for every player, with streaks and a global leaderboard.',
       'Solvy Coach explains the next forced move and why it is forced. Every level is solvable by logic alone.',
-      'Asynchronous duels with friends through share links that open straight in the app.',
+      'Asynchronous duels: invite a friend with a link that opens straight in the app, or play anyone who picks the same puzzle.',
       'A cognitive canvas with five axes: speed, logic, focus, efficiency and composure.',
     ],
     stack: ['Flutter', 'Dart', 'Riverpod', 'Supabase', 'Firebase', 'Android App Links', 'iOS Universal Links', 'AdMob', 'RevenueCat'],

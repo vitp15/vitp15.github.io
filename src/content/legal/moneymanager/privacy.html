@@ -4,7 +4,7 @@
       "Application") for Android and iOS, developed by Vadim Plămădeală
       (hereinafter "Service Provider") as a Freemium service. The Service
       Provider is responsible for the processing described here. This service
-      is provided "AS IS". Last updated: 8 December 2026.
+      is provided "AS IS". Last updated: 30 December 2026.
     </p>
 
     <br /><strong>The short version</strong>
@@ -161,9 +161,14 @@
         app version, the screens opened and the actions from a fixed list just
         before it, and an installation identifier) and Google Analytics for
         Firebase to learn which features are used: the screens opened, actions
-        from a fixed list (for example a transaction, budget or account
-        created, a PRO feature tapped, an onboarding step, the name of a
-        built-in category chosen), for automatic capture how each notification
+        from a fixed list (for example a transaction, budget, account, loan or
+        template created, changed or deleted, a report opened, an export made,
+        a group joined, how you signed in, a PRO feature tapped, an onboarding
+        step, the name of a built-in category chosen); from version 2.0.6 also
+        a few facts in ranges, never exact figures (free or PRO, about how many
+        transactions, accounts and budgets you have, for example "10 to 49",
+        whether automatic capture is on and whether you are in a group); for
+        automatic capture how each notification
         was handled and whether it came from a banking app on our built-in
         list (up to version 2.0.0 also which one; any other app is reported
         only as "other"), purchases
@@ -172,7 +177,28 @@
         store's error code, restored), together with an app instance identifier, the device
         type, operating system, app version and the country or region derived from the network
         address. They never receive what you type, your amounts or your notes.
-        Analytics is set not to be used for advertising.
+        On iPhone, Analytics is set not to be used for advertising; on Android
+        it can measure our own ads, as described next.
+      </li>
+      <li>
+        <strong>Measuring our own ads (Android, from version 2.0.6):</strong> we
+        advertise MoneyManager through Google Ads. Where it is allowed,
+        Analytics tells Google that someone who came from one of our ads took a
+        step in the app: for example, that they opened it, passed the welcome
+        screen, added a first transaction or bought PRO (the product and its
+        price). Google recognises this by your device's advertising identifier
+        and by the mark the ad left when you installed the app. This shows us
+        which ads bring people who really use the app. These steps never
+        include your amounts, accounts, categories you named or notes, and we
+        do not allow them to be used to personalise ads. It works the same with
+        PRO. In the European Economic Area, the United Kingdom and Switzerland
+        it is off unless you agree in Google's consent form. In Moldova, Turkey
+        and the other European countries it is off. In US states with their own
+        rules on the "sale" or "sharing" of personal information it is switched
+        off as soon as Google's privacy choice for your state has loaded in the
+        app, and it stays off whatever you choose there. Everywhere, you can
+        limit it by deleting the advertising identifier in your phone's
+        settings.
       </li>
       <li>
         <strong>Remote settings and updates:</strong> Firebase Remote Config
@@ -239,7 +265,7 @@
     <p>
       We use the following providers; each has its own privacy policy. They
       process data on our behalf and may not use it for their own purposes,
-      except Google AdMob for advertising.
+      except Google AdMob and Google Ads for advertising.
     </p>
     <ul>
       <li><a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> (our server: accounts, backup, sync, groups, feedback; European Union)</li>
@@ -249,6 +275,7 @@
       <li><a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> (sends your feedback to the Service Provider by e-mail)</li>
       <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase</a> (Crashlytics, Analytics, Remote Config, Cloud Messaging; the older version's data)</li>
       <li><a href="https://support.google.com/admob/answer/6128543?hl=en" target="_blank" rel="noopener noreferrer">Google AdMob</a> (ads, Android and iPhone)</li>
+      <li><a href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer">Google Ads</a> (measuring our own ads, Android)</li>
       <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> (stores the encrypted weekly backup of our server database, which it cannot read)</li>
       <li><a href="https://www.google.com/policies/privacy/" target="_blank" rel="noopener noreferrer">Google</a> (Google sign-in, Google Play) and <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple</a> (Sign in with Apple, App Store, push notifications)</li>
     </ul>

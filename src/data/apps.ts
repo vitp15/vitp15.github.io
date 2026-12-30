@@ -193,11 +193,12 @@ export const apps: App[] = [
     storeName: 'Impossible Taxi: Illusion Game',
     tagline: 'If it looks connected, it is.',
     description:
-      'A little taxi that cannot turn carries passengers through worlds of impossible beams. The only real control is the camera: rotate and tilt until two roads look like they touch on screen, and then they do. From above, heights collapse and the taxi lifts onto a road that was never there.',
+      'A little taxi that cannot turn carries passengers through worlds of impossible beams. The only real control is the camera: rotate and tilt until two roads look like they touch on screen, and then they do. From above, heights collapse and the taxi lifts onto a road that was never there. Paper houses hang beneath the roads, and their lights come on as you drive by.',
     bullets: [
       'Drag to rotate the camera. When two roads look connected, drive across.',
       'Top view lifts the taxi onto roads above or below, but hides the gaps.',
       'Gold walls bounce the taxi; plain blocks wreck it; thin air drops it.',
+      '100 levels in five worlds, three stars on each, and a new short fare every day.',
       'Deterministic physics checked by property-based and fuzz test suites.',
     ],
     stack: ['Godot 4', 'GDScript', 'Custom perspective-alignment engine', 'Property-based tests', 'AdMob', 'In-app purchases'],

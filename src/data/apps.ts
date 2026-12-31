@@ -225,8 +225,8 @@ export const apps: App[] = [
     description:
       'The screen is split in two. Above, a world in N dimensions and a golden knife that slices it. Below, the slice itself, in N−1 dimensions, where your character lives. Move the knife and hidden rooms, tunnels and the exit appear in the slice, like a scan. The same mechanic takes you from a point on a line all the way to a four-dimensional world.',
     bullets: [
-      'The Atlas: three worlds and nine floating districts, with 180 missions, 90 hidden galleries and 90 mastery challenges.',
-      'Seven specialists to recruit, each with a gift: Echo flies in first person with sonar, Iris sees through walls, Vector compares slices along the fourth axis.',
+      'The Atlas: three worlds and nine districts, each with its own buildings and rooms, with 180 missions, 90 hidden galleries and 90 mastery challenges.',
+      'Seven specialists to recruit, each with a special ability: Echo flies in first person with sonar, Iris sees through walls, Vector compares slices along the fourth axis.',
       'The Flatland moment: a sphere passing through a plane is a circle that grows and shrinks.',
       'Every level of the first version stays in Classic: over 900 levels, from a point on a line to the fourth dimension.',
     ],
